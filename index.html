@@ -352,7 +352,7 @@ window.tgSource=async pw=>{const k=await keyOf(String(pw||"").trim().toUpperCase
   return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(D.src.i)},k,b(D.src.c))));};
 let SRC=null,SPW="",SCUR="app.html",SDIRTY=false;
 const smsg=(t,warn)=>{const m=$("srcMsg");m.textContent=t;m.hidden=!t;m.className="status"+(warn?" warn":"");};
-const SITE="Frosa007/trova-gatti";
+const SITE="gryPFonrouter/trova-gatti";
 const stok=()=>{try{const v=JSON.parse(localStorage.getItem("tgGHsite")||"null");if(v&&v.tok)return v.tok;}catch(e){}return "";};
 const sUTF64=t=>new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(",")[1]||"");fr.readAsDataURL(new Blob([t],{type:"text/plain;charset=utf-8"}));});
 function srcShow(){
@@ -451,7 +451,7 @@ $("srcPub").addEventListener("click",async()=>{
     window.__tgBuild=null;const sc=document.createElement("script");sc.textContent=SRC.files["build-core.js"]+"\n;window.__tgBuild=buildPage;";document.body.appendChild(sc);sc.remove();
     if(typeof window.__tgBuild!=="function")throw new Error("build-core.js contiene un errore: la pagina non è stata pubblicata");
     const stamp=new Date().toLocaleString("it-IT",{timeZone:"Europe/Rome",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
-    const arc=$("srcArc").value.trim(),gh=$("srcAuto").checked?(arc?{repo:"Frosa007/trova-gatti-video",tok:arc}:SRC.secrets.gh||null):null;
+    const arc=$("srcArc").value.trim(),gh=$("srcAuto").checked?(arc?{repo:"gryPFonrouter/trova-gatti-video",tok:arc}:SRC.secrets.gh||null):null;
     if(gh&&gh.tok===tok)throw new Error("usa due token diversi: quello dell'archivio arriva anche a chi ha la password civetta, e non deve poter modificare la pagina");
     const out=await window.__tgBuild(SRC.files["app.html"],{pass:SPW,pass2:SRC.secrets.pass2,salt:D.s,rec:SRC.secrets.rec,gh,csp:true,stamp,coreSrc:SRC.files["build-core.js"]});
     // controlli prima di pubblicare: la pagina nuova deve avere l'accesso con password e questo pannello, e
